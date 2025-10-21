@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhasmita | Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: rgb(2, 2, 33);
+      color: white;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      background-color: rgb(18, 18, 60);
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .left { font-size: 1.4rem; font-weight: 600; }
+    .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+    nav ul li a:hover { color: rgb(165, 165, 220); }
+
+    /* ===== HERO ===== */
+    .firstSection {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 120px 0;
+      padding: 0 40px;
+    }
+    .leftSection { font-size: 2.5rem; width: 45%; }
+    .leftSection .button { margin-top: 40px; }
+    .btn {
+      padding: 12px 20px;
+      background: rgb(3, 3, 51);
+      color: white;
+      border: 2px solid white;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-right: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: white; color: rgb(3, 3, 51); transition: 0.3s; }
+    .rightSection img { width: 80%; max-width: 400px; }
+    .purple { color: blueviolet; }
+    #element { color: rgb(160, 93, 223); }
+
+    hr { border: 0; height: 1px; background: rgb(153, 153, 233); margin: 60px 84px; }
+
+    /* ===== ABOUT ===== */
+    .about {
+      max-width: 80vw;
+      margin: auto;
+      padding: 60px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 50px;
+    }
+    .about img { width: 300px; border-radius: 10px; }
+    .about-text { flex: 1; }
+    .about-text h2 { color: rgb(160, 93, 223); margin-bottom: 20px; }
+    .about-text p { color: gray; line-height: 1.7; }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      max-width: 80vw;
+      margin: auto;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .projects h2 { color: rgb(160, 93, 223); margin-bottom: 40px; }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: rgb(18, 18, 60);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(160,93,223,0.4);
+    }
+    .project-card img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+    .project-card h3 { color: white; margin-bottom: 10px; }
+    .project-card p { color: gray; font-size: 0.9rem; margin-bottom: 10px; }
+    .view-btn {
+      background: rgb(160,93,223);
+      border: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .view-btn:hover { background: rgb(200,130,255); }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 200;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: rgb(18, 18, 60);
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 90%;
+      color: white;
+      text-align: left;
+      position: relative;
+    }
+    .modal-content h3 { color: rgb(160, 93, 223); }
+    .modal-content p { color: gray; margin: 15px 0; }
+    .modal-content .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== CERTIFICATIONS ===== */
+    .certifications {
+      max-width: 80vw;
+      margin: auto;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .certifications h2 { color: rgb(160, 93, 223); margin-bottom: 40px; }
+    .cert-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .cert-card {
+      background: rgb(18, 18, 60);
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+    .cert-card:hover { transform: translateY(-5px); }
+    .cert-card h3 { margin: 10px 0; }
+    .cert-card a { color: rgb(160, 93, 223); text-decoration: none; }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      max-width: 80vw;
+      margin: auto;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .contact h2 { color: rgb(160, 93, 223); margin-bottom: 30px; }
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: rgb(18, 18, 60);
+      color: white;
+      font-family: "Poppins", sans-serif;
+    }
+    .contact button {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: rgb(160, 93, 223);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact button:hover { background: rgb(200, 130, 255); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #0e0e1a;
+      padding-top: 20px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+    .footer h3 { color: rgb(160, 93, 223); }
+    .footer ul { list-style: none; padding: 0; }
+    .footer ul li { margin: 8px 0; color: gray; cursor: pointer; }
+    .footer ul li:hover { color: white; }
+    .footer-rights {
+      text-align: center;
+      color: gray;
+      padding: 12px;
+      border-top: 1px solid #222;
+      margin-top: 20px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: rgb(18, 18, 60);
+        position: absolute;
+        top: 80px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+      }
+      nav ul.show { display: flex; }
+      .menu-toggle { display: block; }
+      .firstSection { flex-direction: column-reverse; text-align: center; }
+      .leftSection { width: 100%; font-size: 1.8rem; }
+      .rightSection img { width: 60%; }
+      .about { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="left">Subhasmita's Portfolio</div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <div class="right">
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section id="home" class="firstSection">
+      <div class="leftSection">
+        <div>Hi, My name is <span class="purple">Subhasmita</span></div>
+        <div>and I am a passionate</div>
+        <span id="element"></span>
+        <div class="button">
+          <a href="Subhasmita Sahoo New.pdf" class="btn">Resume</a>
+          <a href="https://github.com/subhasmitasahoo394" class="btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/subhasmitasahoo500/" class="btn">LinkedIn</a>
+        </div>
+      </div>
+      <div class="rightSection">
+        <img src="me.png" alt="Developer illustration" />
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="about">
+      <img src="rani.jpg" alt="About me photo">
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          I'm <strong>Subhasmita Sahoo</strong>, a creative software developer passionate about modern web apps.
+          I love working with <strong>React.js, Java, and DevOps tools</strong>, learning new technologies, and solving problems.
+        </p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="project-card" data-title="Online Learning Platform" data-desc="A React + Java full-stack platform for online courses with authentication and course management." data-tech="React, Java, Spring Boot, MySQL" data-github="#" data-demo="#">
+          <img src="project1.png" alt="">
+          <h3>Online Learning Platform</h3>
+          <p>React + Java full-stack course platform.</p>
+          <button class="view-btn">View Details</button>
+        </div>
+        <div class="project-card" data-title="Portfolio Website" data-desc="A personal responsive portfolio built with HTML, CSS, and JS to showcase my skills and projects." data-tech="HTML, CSS, JavaScript" data-github="#" data-demo="#">
+          <img src="project2.png" alt="">
+          <h3>Portfolio Website</h3>
+          <p>Responsive portfolio design.</p>
+          <button class="view-btn">View Details</button>
+        </div>
+        <div class="project-card" data-title="Weather App" data-desc="Real-time weather application using React.js and OpenWeather API." data-tech="React, API Integration, CSS" data-github="#" data-demo="#">
+          <img src="project3.png" alt="">
+          <h3>Weather App</h3>
+          <p>Live weather data from API.</p>
+          <button class="view-btn">View Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MODAL ===== -->
+    <div id="projectModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p><strong>Tech Stack:</strong> <span id="modalTech"></span></p>
+        <div class="btns">
+          <a id="modalGithub" href="#" target="_blank" class="btn">GitHub</a>
+          <a id="modalDemo" href="#" target="_blank" class="btn">Live Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifications" class="certifications">
+      <h2>Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <h3>Java Programming</h3>
+          <p>Coursera | 2024</p>
+          <a href="#">View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <h3>RPA Infosys</h3>
+          <p>ICT Academy | 2024</p>
+          <a href="certificates/Subhasmita RPA Infosys.pdf">View Certificate</a>
+        </div>
+        <div class="cert-card">
+          <h3>HTML-CSS</h3>
+          <p>Udemy | 2024</p>
+          <a href="certificates/HTML-CSS.pdf" download class="btn-cert">Download PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
+      <form action="https://formspree.io/f/mayvgebe" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="_replyto" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+      <p>📧 <strong>Email:</strong> subhasmitasahoo394@gmail.com</p>
+          <p>🔗 <strong>LinkedIn:</strong> 
+            <a href="https://www.linkedin.com/in/subhasmitasahoo500/" target="_blank" rel="noopener">
+              linkedin.com/in/subhasmitasahoo500
+            </a>
+          </p>
+      <p>💻 <strong>GitHub:</strong> 
+            <a href="https://github.com/subhasmitasahoo394" target="_blank" rel="noopener">
+              github.com/subhasmitasahoo394
+            </a>
+          </p>
+          </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer">
+      <div>
+        <h3>Subhasmita's Portfolio</h3>
+        <p>Designed & built with ❤️ by Subhasmita.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-rights">
+     Copyright &#169;subhasmitaportfolio.com | All rights reserved
+    </div>
+  </footer>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script> 
+<script src="script.js"></script> <script> 
+var typed = new Typed("#element", { strings: [ "Java Developer", "React Developer", "Web Developer", "DevOps Engineer", ], typeSpeed: 50, }); </script>
+  

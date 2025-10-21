@@ -1,0 +1,40 @@
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+    background-color: rgb(18, 18, 60);
+    width: 100%;
+    padding: 10px 0;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .contact-info {
+  margin-top: 20px; /* space between form and links */
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* space between each line */
+  text-align: center;
+}
+
+.contact-info a {
+  color: #a05ddf; /* optional, matches your theme */
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+ 
+}
